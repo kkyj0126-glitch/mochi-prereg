@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모찌의 아침 사전예약</title>
+<meta name="claude:search" content="Android 도트 고양이 게임 '모찌의 아침'의 사전예약 페이지. 흰 바탕에 검은 글씨, 큰 제목과 폰 속 게임 화면 한 장, 아래에 휴대전화번호와 동의 체크로 출시 알림을 신청하는 칸이 있다. 흑백의 단정한 앱 랜딩 페이지.">
+<meta name="description" content="잘 자고 일어나면 캣코인이 쌓이는 도트 고양이 게임 '모찌의 아침'. 출시하는 날 문자로 알려 드려요.">
+<meta property="og:title" content="모찌의 아침 사전예약">
+<meta property="og:description" content="잘 자면 코인이 쌓이는 도트 고양이 게임, 출시 알림을 문자로 받아 보세요.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/*
+VOICE: 조용하고 단정하게. 한 화면에 한 가지 말.
+IDEA: 앱 출시 안내문 한 장. 흰 종이에 검은 글씨, 폰 한 대.
+PICTURE: 폰 속 실제 게임 화면 하나가 페이지의 유일한 색.
+COLOUR and TYPE: 흰 바탕, 검정 #111, 회색 #6b6b6b, 옅은 회색 판 #f4f4f4. Pretendard 800/600/400.
+LAYOUT: 첫 화면 제목 가운데 + 둥근 판 위 폰, 둘째 화면 신청 칸 한 줄 세로, 맨 아래 개인정보 안내 접기.
+*/
+:root{--bg:#fff;--ink:#111;--muted:#6b6b6b;--line:#e5e5e5;--panel:#f4f4f4;--err:#c4161c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 2*max(5vw,20px));margin-inline:auto}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;letter-spacing:-.02em}
+.logo img{width:28px;height:28px;border-radius:8px;image-rendering:pixelated}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:inherit;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .18s ease,background .18s ease}
+.btn:hover{transform:translateY(-2px);background:#000}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn--sm{min-height:44px;padding:0 18px;font-size:15px}
+.btn svg{width:18px;height:18px;transition:transform .18s ease}
+.btn:hover svg{transform:translateX(3px)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+
+/* hero */
+.hero{padding:clamp(32px,7vh,88px) 0 0;text-align:center}
+.hero>.wrap{display:flex;flex-direction:column}
+.hero h1{margin:0 auto;font-size:clamp(34px,6vw,64px);line-height:1.18;font-weight:800;letter-spacing:-.035em;text-wrap:balance;max-width:14em}
+.hero p{margin:20px auto 0;color:var(--muted);font-size:clamp(17px,1.6vw,19px);max-width:28em}
+.hero .btn{margin-top:32px;align-self:center}
+.stage{margin-top:clamp(32px,6vh,64px);background:var(--panel);border-radius:clamp(24px,3vw,36px);display:flex;justify-content:center;padding:clamp(32px,6vh,64px) 20px}
+.phone{width:clamp(240px,26vw,300px);aspect-ratio:1080/2340;border-radius:44px;background:#111;padding:10px;box-shadow:0 40px 80px rgba(0,0,0,.18);transition:transform .5s ease}
+.stage:hover .phone{transform:translateY(-6px)}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;border-radius:35px;image-rendering:pixelated}
+
+/* facts */
+.facts{margin:40px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.facts li{padding:20px 0;border-bottom:1px solid var(--line)}
+.facts b{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.facts span{display:block;margin-top:6px;color:var(--muted);font-size:16px}
+
+/* reserve */
+.reserve{min-height:calc(100svh - 64px);padding:clamp(56px,10vh,112px) 0;display:flex;align-items:center}
+.reserve .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,8vw,120px);align-items:start}
+.reserve h2{margin:0;font-size:clamp(30px,4.4vw,44px);line-height:1.2;font-weight:800;letter-spacing:-.03em}
+.reserve .lead{margin:14px 0 0;color:var(--muted)}
+form{margin:0}
+label.f{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+input[type=tel]{width:100%;height:56px;border:1px solid #d4d4d4;border-radius:14px;padding:0 18px;font:inherit;font-size:18px;background:#fff;color:var(--ink);transition:border-color .15s}
+input[type=tel]:hover{border-color:#999}
+input[type=tel]:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(0,0,0,.08)}
+.err{margin:8px 0 0;color:var(--err);font-size:14px}
+.checks{margin-top:28px;border-top:1px solid var(--line)}
+.check{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px;cursor:pointer;min-height:52px}
+.check input{appearance:none;flex:none;width:22px;height:22px;margin:1px 0 0;border:1.5px solid #bbb;border-radius:6px;background:#fff;cursor:pointer;display:grid;place-content:center;transition:background .15s,border-color .15s}
+.check input:checked{background:var(--ink);border-color:var(--ink)}
+.check input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.check .err{margin:4px 0 0}
+.check small{display:block}
+.submit{width:100%;margin-top:28px;min-height:56px;font-size:17px}
+.status{margin:16px 0 0;font-size:15px;min-height:1.6em}
+.note{margin:12px 0 0;color:var(--muted);font-size:14px}
+details{margin-top:40px;border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:56px;font-weight:600;font-size:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg)}
+dl{margin:0 0 8px;font-size:14px;color:#444}
+dt{font-weight:700;color:var(--ink);margin-top:14px}
+dd{margin:4px 0 0}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;gap:6px 20px;flex-wrap:wrap}
+
+/* entrance */
+.enter{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+.enter.d1{animation-delay:.08s}.enter.d2{animation-delay:.16s}.enter.d3{animation-delay:.28s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.enter{animation:none}.btn,.phone,.btn svg{transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:900px){.reserve .wrap{grid-template-columns:minmax(0,1fr);max-width:560px}}
+@media (max-width:600px){
+  .phone{width:min(240px,70vw)}
+  .hero .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="img/icon.png" alt="" width="28" height="28">모찌의 아침</a>
+    <a class="btn btn--sm" href="#reserve">사전예약</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <h1 id="hero-h" class="enter">잘 자면 코인이 쌓이는<br>도트 고양이 게임</h1>
+      <p class="enter d1">'잘 자'를 누르고 푹 자면 잔 시간만큼 캣코인을 받아요. 모은 코인으로 모찌를 꾸며 보세요. Android로 곧 나와요.</p>
+      <a class="btn enter d2" href="#reserve">사전예약 신청하기<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 5l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="stage enter d3">
+        <div class="phone"><img src="img/home.png" alt="오두막 방에 앉아 있는 주황 줄무늬 고양이 모찌와 츄르 주기, 잘 자 버튼이 보이는 게임 화면" width="1080" height="2340"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reserve" id="reserve" aria-labelledby="reserve-h">
+    <div class="wrap">
+      <div>
+      <h2 id="reserve-h">출시하는 날<br>문자로 알려 드려요</h2>
+      <p class="lead">휴대전화번호만 적으면 돼요.</p>
+      <ul class="facts">
+        <li><b>1시간에 캣코인 1개</b><span>하룻밤 최대 9개까지 쌓여요</span></li>
+        <li><b>모자·안경·목걸이 15가지</b><span>코인으로 사서 모찌에게 씌워요</span></li>
+        <li><b>게임 기록은 폰에만 저장</b><span>계정과 로그인 없이 바로 시작해요</span></li>
+      </ul>
+      </div>
+      <div>
+      <!-- data-endpoint: put the form service address here once it exists. Until then nothing is sent. -->
+      <form id="form" data-endpoint="https://script.google.com/macros/s/AKfycbz1EbV5lL0kXRDHkWm8_7QBGF0Ui1P9BYzPQQKdntTVJp6vU1rY4Uc9SUS1mksbDz6C/exec" novalidate>
+        <label class="f" for="f-phone">휴대전화번호</label>
+        <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010 1234 5678" required pattern="01[016789][\- ]?[0-9]{3,4}[\- ]?[0-9]{4}" aria-describedby="e-phone">
+        <p class="err" id="e-phone" hidden>010으로 시작하는 번호를 적어 주세요.</p>
+        <div class="checks" role="group" aria-label="동의">
+          <label class="check" for="f-age"><input id="f-age" name="age14" value="yes" type="checkbox" required aria-describedby="e-age"><span>(필수) 만 14세 이상이에요<small class="err" id="e-age" hidden>만 14세 미만은 신청할 수 없어요.</small></span></label>
+          <label class="check" for="f-priv"><input id="f-priv" name="privacy" value="yes" type="checkbox" required aria-describedby="e-priv"><span>(필수) 개인정보 수집·이용과 국외 이전에 동의해요<small class="err" id="e-priv" hidden>아래 안내를 읽고 동의해 주세요.</small></span></label>
+          <label class="check" for="f-ads"><input id="f-ads" name="ads" value="yes" type="checkbox" required aria-describedby="e-ads"><span>(필수) 출시 알림 문자(광고) 받기에 동의해요<small class="err" id="e-ads" hidden>알림 문자를 보내려면 이 동의가 필요해요.</small></span></label>
+        </div>
+        <button class="btn submit" type="submit">사전예약 신청하기</button>
+        <p class="status" id="status" role="status"></p>
+        <p class="note">출시 알림만 보내고, 번호는 출시일부터 한 달 안에, 늦어도 2027년 2월 28일까지 지워요.</p>
+      </form>
+      <details>
+        <summary>개인정보 수집·이용 안내</summary>
+        <dl>
+          <dt>수집 항목</dt><dd>휴대전화번호(필수), 신청 시각, 동의 여부</dd>
+          <dt>이용 목적</dt><dd>「모찌의 아침」 출시 알림 문자(광고성 정보) 발송, 같은 번호의 중복 신청 확인</dd>
+          <dt>보유 기간</dt><dd>출시일부터 한 달이 지나면 바로 파기해요. 출시가 늦어져도 늦어도 2027년 2월 28일까지 파기해요. 동의를 철회하면 그때 바로 파기해요.</dd>
+          <dt>동의 거부</dt><dd>동의하지 않을 수 있어요. 이 경우 사전예약을 할 수 없고 알림 문자를 받을 수 없어요.</dd>
+          <dt>만 14세 미만</dt><dd>만 14세 미만은 신청할 수 없음을 알립니다. 만 14세 미만이 신청한 사실을 알게 되면 바로 파기해요.</dd>
+          <dt>처리 위탁</dt><dd>신청 명단 보관: Google LLC (Google 스프레드시트). 알림 문자는 운영자가 직접 보내고, 문자 발송을 다른 업체에 맡기지 않아요.</dd>
+          <dt>국외 이전</dt><dd>받는 자: Google LLC (<a href="https://support.google.com/policies/contact/general_privacy_form">Google 개인정보 문의 양식</a>). 이전 국가: 미국 등 Google 데이터센터가 있는 국가. 시기와 방법: 신청 버튼을 누를 때 인터넷으로 암호화(HTTPS)해 보내요. 항목: 휴대전화번호, 동의 여부, 신청 시각. 목적과 보유 기간: 신청 명단 보관, 위 보유 기간과 같아요. 거부 방법: 동의하지 않으면 신청 버튼을 누르지 않으면 돼요. 이 경우 사전예약을 할 수 없어요.</dd>
+          <dt>개인정보 보호책임자</dt><dd>김영재, kkyj0126@naver.com</dd>
+        </dl>
+        <p class="note"><a href="privacy.html">개인정보 처리방침 전체 보기</a></p>
+      </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>&copy; 2026 모찌의 아침 · 문의 kkyj0126@naver.com</span><a href="privacy.html">개인정보 처리방침</a></div>
+</footer>
+
+<script>
+{
+  const form = document.getElementById('form');
+  const status = document.getElementById('status');
+  const rules = [
+    ['f-phone', 'e-phone', el => el.checkValidity()],
+    ['f-age', 'e-age', el => el.checked],
+    ['f-priv', 'e-priv', el => el.checked],
+    ['f-ads', 'e-ads', el => el.checked],
+  ];
+  const check = () => {
+    let bad = 0, first = null;
+    for (const [id, eid, ok] of rules) {
+      const el = document.getElementById(id), e = document.getElementById(eid);
+      const good = ok(el);
+      e.hidden = good; el.setAttribute('aria-invalid', good ? 'false' : 'true');
+      if (!good) { bad++; first = first || el; }
+    }
+    return { bad, first };
+  };
+  form.addEventListener('submit', ev => {
+    ev.preventDefault();
+    const { bad, first } = check();
+    if (bad) { status.textContent = bad + '곳을 확인해 주세요.'; first.focus(); return; }
+    if (!form.dataset.endpoint) { status.textContent = '아직 신청을 받기 전이에요. 곧 열어요.'; return; }
+    const btn = form.querySelector('.submit');
+    if (btn.disabled) return;
+    btn.disabled = true;
+    status.textContent = '보내는 중이에요';
+    fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form) })
+      .then(r => { if (!r.ok) throw 0; return r.json(); })
+      .then(j => {
+        if (!j || !j.ok) throw 0;
+        status.textContent = j.result === 'already' ? '이미 신청한 번호예요. 출시하는 날 문자로 알려 드려요.' : '신청이 들어갔어요. 출시하는 날 문자로 알려 드려요.';
+        form.reset();
+      })
+      .catch(() => { status.textContent = '보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'; })
+      .finally(() => { btn.disabled = false; });
+  });
+  for (const [id] of rules) document.getElementById(id).addEventListener('change', () => { if (status.textContent) check(); });
+}
+</script>
+</body>
+</html>
